@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parasite | Intercultural Communication Brochure</title>
+  <style>
+    :root {
+      --bg: #0c0e11;
+      --ink: #161616;
+      --paper: #f5f0e5;
+      --paper-2: #efe8d8;
+      --yellow: #f2c63d;
+      --red: #b5342b;
+      --green: #29443b;
+      --green-2: #4f7768;
+      --mint: #dce8de;
+      --blue: #8bb5d4;
+      --gold: #b38a42;
+      --line: rgba(22,22,22,.12);
+      --shadow: 0 28px 60px rgba(0,0,0,.28);
+      --radius-xl: 34px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --max: 1280px;
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y mandatory;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(181,52,43,.28), transparent 18%),
+        radial-gradient(circle at 85% 18%, rgba(139,181,212,.16), transparent 16%),
+        radial-gradient(circle at 50% 85%, rgba(79,119,104,.18), transparent 18%),
+        linear-gradient(180deg, #13161a 0%, #0c0f12 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(120deg, transparent 0 46%, rgba(255,255,255,.03) 46% 47%, transparent 47% 100%),
+        linear-gradient(180deg, rgba(255,255,255,.03), transparent 24%);
+      mix-blend-mode: screen;
+    }
+
+    .nav {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(12,14,17,.68);
+      border: 1px solid rgba(255,255,255,.08);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 14px 32px rgba(0,0,0,.22);
+      overflow-x: auto;
+      max-width: calc(100vw - 24px);
+    }
+
+    .nav a {
+      color: #f0eadc;
+      text-decoration: none;
+      font-size: .84rem;
+      white-space: nowrap;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.07);
+    }
+
+    .slide {
+      min-height: 100vh;
+      scroll-snap-align: start;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 88px 22px 30px;
+      position: relative;
+    }
+
+    .sheet {
+      width: min(100%, var(--max));
+      min-height: min(88vh, 920px);
+      background:
+        radial-gradient(circle at top right, rgba(242,198,61,.18), transparent 20%),
+        radial-gradient(circle at bottom left, rgba(79,119,104,.12), transparent 24%),
+        linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,.18);
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sheet::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border-radius: 24px;
+      border: 1px solid rgba(22,22,22,.08);
+      pointer-events: none;
+    }
+
+    .sheet::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle at top right, rgba(181,52,43,.24), transparent 60%);
+      pointer-events: none;
+    }
+
+    .grid {
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1.03fr .97fr;
+      gap: 28px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-no {
+      position: absolute;
+      top: 28px;
+      right: 34px;
+      font-size: clamp(2.4rem, 6vw, 5.5rem);
+      line-height: 1;
+      font-weight: 900;
+      color: rgba(22,22,22,.07);
+      letter-spacing: -.06em;
+      pointer-events: none;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: var(--yellow);
+      color: #151515;
+      font-size: clamp(1rem, 2vw, 1.55rem);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      box-shadow: inset 0 -2px 0 rgba(0,0,0,.08);
+      margin-bottom: 18px;
+    }
+
+    .subpill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(41,68,59,.08);
+      border: 1px solid rgba(41,68,59,.12);
+      color: var(--green);
+      font-size: .8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 12px;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+
+    h1 {
+      font-size: clamp(3rem, 8vw, 6.4rem);
+      line-height: .88;
+      letter-spacing: -.07em;
+      max-width: 9ch;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+      line-height: .95;
+      letter-spacing: -.05em;
+      margin-bottom: 14px;
+      max-width: 12ch;
+    }
+
+    .lead {
+      max-width: 60ch;
+      font-size: 1.02rem;
+      line-height: 1.68;
+      color: rgba(22,22,22,.82);
+    }
+
+    .accent-line {
+      width: 110px;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--red), var(--yellow), var(--green-2));
+      margin: 20px 0 18px;
+    }
+
+    .hero-note {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .mini, .card, .compare, .point, .summary, .label-box {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.48);
+      box-shadow: 0 10px 24px rgba(0,0,0,.04);
+    }
+
+    .mini {
+      padding: 16px;
+    }
+
+    .mini strong,
+    .card strong,
+    .compare strong,
+    .point strong,
+    .summary strong,
+    .label-box strong,
+    .notes strong {
+      display: block;
+      font-size: .82rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+
+    .mini span,
+    .card p,
+    .compare p,
+    .point p,
+    .summary p,
+    .label-box p,
+    .notes p,
+    .video-copy p {
+      color: rgba(22,22,22,.82);
+      line-height: 1.55;
+      font-size: .97rem;
+    }
+
+    .cards-2,
+    .cards-3,
+    .compare-grid,
+    .chips,
+    .quick-grid {
+      display: grid;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .cards-2,
+    .compare-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cards-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card,
+    .compare,
+    .point,
+    .summary,
+    .label-box {
+      padding: 18px;
+    }
+
+    .chips {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .chip {
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(220,232,222,.92), rgba(255,255,255,.62));
+      border: 1px solid rgba(41,68,59,.10);
+      color: var(--green);
+      font-weight: 700;
+      font-size: .92rem;
+      box-shadow: 0 10px 24px rgba(0,0,0,.04);
+    }
+
+    .notes {
+      margin-top: 22px;
+      padding: 16px 18px;
+      border-left: 5px solid var(--red);
+      border-radius: 0 16px 16px 0;
+      background: rgba(181,52,43,.08);
+    }
+
+    .video-panel {
+      padding: 18px;
+      border-radius: 28px;
+      background:
+        linear-gradient(180deg, rgba(24,28,31,.98), rgba(10,12,14,.98));
+      color: #f2eedf;
+      box-shadow: 0 22px 44px rgba(0,0,0,.24);
+      border: 1px solid rgba(255,255,255,.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .video-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top right, rgba(242,198,61,.14), transparent 24%),
+        radial-gradient(circle at bottom left, rgba(79,119,104,.16), transparent 26%);
+      pointer-events: none;
+    }
+
+    .monitor-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dots span:nth-child(1) { background: #d96459; }
+    .dots span:nth-child(2) { background: #e7b73f; }
+    .dots span:nth-child(3) { background: #6d9788; }
+
+    .monitor-tag {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.08);
+      color: #f2eedf;
+      font-size: .82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .screen {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border: 1px solid rgba(255,255,255,.08);
+      z-index: 1;
+    }
+
+    .screen video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #000;
+    }
+
+    .screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.04);
+      pointer-events: none;
+    }
+
+    .video-copy {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: start;
+      padding-top: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .video-copy h3 {
+      margin-bottom: 6px;
+      font-size: 1.14rem;
+      line-height: 1.2;
+      letter-spacing: -.02em;
+    }
+
+    .time {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(242,198,61,.14);
+      border: 1px solid rgba(242,198,61,.24);
+      color: #f7dd8b;
+      font-weight: 800;
+      font-size: .86rem;
+      white-space: nowrap;
+    }
+
+    .list {
+      display: grid;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .list-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 13px 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.48);
+      border: 1px solid var(--line);
+    }
+
+    .list-item b {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      font-size: .84rem;
+      background: var(--yellow);
+      color: #151515;
+    }
+
+    .list-item span {
+      font-size: .96rem;
+      line-height: 1.5;
+      color: rgba(22,22,22,.84);
+    }
+
+    .general-table {
+      margin-top: 20px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.42);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr 1fr;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .row:last-child { border-bottom: 0; }
+    .row > div {
+      padding: 15px;
+      font-size: .94rem;
+      line-height: 1.5;
+      color: rgba(22,22,22,.84);
+    }
+
+    .row.head {
+      background: rgba(242,198,61,.30);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      font-size: .8rem;
+    }
+
+    .closing-title {
+      font-size: clamp(3rem, 8vw, 6rem);
+      line-height: .88;
+      letter-spacing: -.08em;
+      margin-top: 16px;
+    }
+
+    .closing-title span {
+      color: var(--red);
+      display: block;
+    }
+
+    .footer-chip {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(41,68,59,.10);
+      border: 1px solid rgba(41,68,59,.14);
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .muted {
+      color: rgba(22,22,22,.70);
+    }
+
+    @media (max-width: 1120px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sheet {
+        min-height: auto;
+      }
+
+      .section-no {
+        font-size: 4rem;
+      }
+    }
+
+    @media (max-width: 820px) {
+      html { scroll-snap-type: y proximity; }
+      .slide {
+        padding: 82px 12px 18px;
+      }
+
+      .sheet {
+        padding: 22px;
+        border-radius: 26px;
+      }
+
+      .section-no {
+        top: 20px;
+        right: 22px;
+        font-size: 3.1rem;
+      }
+
+      .hero-note,
+      .cards-2,
+      .cards-3,
+      .compare-grid,
+      .chips,
+      .row,
+      .video-copy,
+      .quick-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Quick navigation">
+    <a href="#intro">Intro</a>
+    <a href="#intercultural">Intercultural</a>
+    <a href="#visible">Visible Culture</a>
+    <a href="#stereotypes">Stereotypes</a>
+    <a href="#generalizations">Generalizations</a>
+    <a href="#paralanguage">Paralanguage</a>
+    <a href="#critical">Critical Eval</a>
+    <a href="#conclusion">Conclusion</a>
+  </nav>
+
+  <section class="slide" id="intro">
+    <article class="sheet">
+      <div class="section-no">01</div>
+      <div class="grid">
+        <div>
+          <div class="pill">Introduction</div>
+          <div class="subpill">Film Analysis · Parasite · Korea vs Colombia</div>
+          <h1>Parasite and the way culture shows up in everyday life</h1>
+          <div class="accent-line"></div>
+          <p class="lead">
+            This presentation looks at <em>Parasite</em> as more than a class story. We use the film to talk about visible and invisible culture,
+            communication, stereotypes, and social behavior in South Korea, with short comparisons to Colombia.
+          </p>
+
+          <div class="hero-note">
+            <div class="mini">
+              <strong>Film</strong>
+              <span>South Korea, 2019</span>
+            </div>
+            <div class="mini">
+              <strong>Main idea</strong>
+              <span>Culture appears in habits, space, tone, and status.</span>
+            </div>
+            <div class="mini">
+              <strong>Opening concept</strong>
+              <span>Cultural iceberg + adaptation to daily conditions.</span>
+            </div>
+          </div>
+
+          <div class="notes">
+            <strong>Why this scene works</strong>
+            <p>
+              The fumigation clip looks simple, but it says a lot. You see smoke entering the house, but underneath that there is class,
+              routine, survival, and the idea that people get used to what surrounds them.
+            </p>
+          </div>
+        </div>
+
+        <div class="video-panel">
+          <div class="monitor-top">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <div class="monitor-tag">clip1.mp4</div>
+          </div>
+          <div class="screen">
+            <video controls preload="metadata">
+              <source src="clip1.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-copy">
+            <div>
+              <h3>Street + fumigation entering the house</h3>
+              <p>Good opening for context, thesis, and the cultural iceberg.</p>
+            </div>
+            <div class="time">2:30 – 4:00</div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="slide" id="intercultural">
+    <article class="sheet">
+      <div class="section-no">02</div>
+      <div class="grid">
+        <div>
+          <div class="pill">Intercultural Communication</div>
+          <h2>English is not just language here. It is also status.</h2>
+          <p class="lead">
+            In this part, Ki-woo is not only teaching. He is performing a professional identity. His calm tone, posture, and formal style are part of the message.
+          </p>
+
+          <div class="cards-2">
+            <div class="card">
+              <strong>What we notice</strong>
+              <p>English is linked to opportunity, prestige, and access to a higher social world.</p>
+            </div>
+            <div class="card">
+              <strong>Behavior shift</strong>
+              <p>He controls gestures, speaks with confidence, and adjusts himself to the Park family environment.</p>
+            </div>
+            <div class="card">
+              <strong>South Korea</strong>
+              <p>Professionalism is often shown through restraint, order, and composure.</p>
+            </div>
+            <div class="card">
+              <strong>Colombia</strong>
+              <p>We also adapt when applying for exchanges, jobs, or anything international. The style changes with the context.</p>
+            </div>
+          </div>
+
+          <div class="notes">
+            <strong>Simple line to say</strong>
+            <p>
+              This scene shows intercultural communication because Ki-woo is moving between local expectations and the global value attached to English.
+            </p>
+          </div>
+        </div>
+
+        <div class="video-panel">
+          <div class="monitor-top">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <div class="monitor-tag">clip2.mp4</div>
+          </div>
+          <div class="screen">
+            <video controls preload="metadata">
+              <source src="clip2.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-copy">
+            <div>
+              <h3>Ki-woo as English tutor</h3>
+              <p>Best moment for language prestige, adaptation, and professional self-presentation.</p>
+            </div>
+            <div class="time">25:00 – 27:30</div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="slide" id="visible">
+    <article class="sheet">
+      <div class="section-no">03</div>
+      <div class="grid">
+        <div>
+          <div class="pill">Visible Culture</div>
+          <h2>House, food, design, and class all speak for themselves</h2>
+          <p class="lead">
+            This is one of the clearest sections because the visuals do most of the work. The Park house, the furniture, and the food choices all communicate class very fast.
+          </p>
+
+          <div class="compare-grid">
+            <div class="compare">
+              <strong>South Korea</strong>
+              <p>Modern architecture, open space, order, and careful design suggest status, privacy, and control.</p>
+            </div>
+            <div class="compare">
+              <strong>Colombia</strong>
+              <p>We also read social class through neighborhoods, interior design, food, and the way domestic space is presented.</p>
+            </div>
+          </div>
+
+          <div class="chips">
+            <div class="chip">Park house = status and distance</div>
+            <div class="chip">Ram-don = quick food with luxury added</div>
+            <div class="chip">Visible culture = easy to see, easy to compare</div>
+          </div>
+
+          <div class="notes">
+            <strong>Good angle</strong>
+            <p>
+              Ram-don is a small detail, but it works well because it mixes something ordinary with something expensive. That contrast is exactly what the film keeps doing.
+            </p>
+          </div>
+        </div>
+
+        <div class="video-panel">
+          <div class="monitor-top">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <div class="monitor-tag">clip3.mp4</div>
+          </div>
+          <div class="screen">
+            <video controls preload="metadata">
+              <source src="clip3.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-copy">
+            <div>
+              <h3>Park house kitchen and living room</h3>
+              <p>Good for architecture, lifestyle, food, and visible class markers.</p>
+            </div>
+            <div class="time">30:00 – 31:30</div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="slide" id="stereotypes">
+    <article class="sheet">
+      <div class="section-no">04</div>
+      <div class="grid">
+        <div>
+          <div class="pill">Stereotypes</div>
+          <h2>When culture gets reduced to an image or a costume</h2>
+          <p class="lead">
+            The birthday party scene is useful because it shows how people can consume another culture in a very superficial way.
+          </p>
+
+          <div class="list">
+            <div class="list-item">
+              <b>1</b>
+              <span>The “Native American” theme is not real cultural understanding. It is a simplified version built for decoration.</span>
+            </div>
+            <div class="list-item">
+              <b>2</b>
+              <span>The movie also suggests that English and foreign study automatically make someone look more educated.</span>
+            </div>
+            <div class="list-item">
+              <b>3</b>
+              <span>That is useful for class discussion because stereotypes often come from media, status, and limited contact.</span>
+            </div>
+          </div>
+
+          <div class="cards-2">
+            <div class="card">
+              <strong>In Korea</strong>
+              <p>Global symbols can become part of elite image and performance.</p>
+            </div>
+            <div class="card">
+              <strong>In Colombia</strong>
+              <p>We also see stereotypes around foreigners, accents, private education, and people with “international” profiles.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-panel">
+          <div class="monitor-top">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <div class="monitor-tag">clip4.mp4</div>
+          </div>
+          <div class="screen">
+            <video controls preload="metadata">
+              <source src="clip4.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-copy">
+            <div>
+              <h3>Birthday party theme</h3>
+              <p>Best example for stereotypes, representation, and shallow cultural knowledge.</p>
+            </div>
+            <div class="time">1:12:00 – 1:14:00</div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="slide" id="generalizations">
+    <article class="sheet">
+      <div class="section-no">05</div>
+      <div class="grid">
+        <div>
+          <div class="pill">Generalizations</div>
+          <h2>A pattern can help, but it should not become a rule</h2>
+          <p class="lead">
+            This section is good for clarifying the difference between a generalization and a stereotype. A generalization can describe a tendency. A stereotype locks people into one image.
+          </p>
+
+          <div class="general-table">
+            <div class="row head">
+              <div>Point</div>
+              <div>What the film suggests</div>
+              <div>Better reading</div>
+            </div>
+            <div class="row">
+              <div>Food and lifestyle</div>
+              <div>Instant food can look tied to one social routine.</div>
+              <div>It may reflect time, pressure, or convenience, not one single identity.</div>
+            </div>
+            <div class="row">
+              <div>Class behavior</div>
+              <div>People talk as if one habit explains a whole group.</div>
+              <div>There are patterns, but individuals still vary a lot.</div>
+            </div>
+            <div class="row">
+              <div>Social labels</div>
+              <div>Class markers become shortcuts for judging others.</div>
+              <div>That shortcut hides complexity in both Korea and Colombia.</div>
+            </div>
+          </div>
+
+          <div class="notes">
+            <strong>Clean phrase to use</strong>
+            <p>
+              A generalization can be a starting point, but a stereotype stops the analysis too early.
+            </p>
+          </div>
+        </div>
+
+        <div class="video-panel">
+          <div class="monitor-top">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <div class="monitor-tag">clip5.mp4</div>
+          </div>
+          <div class="screen">
+            <video controls preload="metadata">
+              <source src="clip5.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-copy">
+            <div>
+              <h3>Conversation about habits</h3>
+              <p>Good for showing how people overextend small behaviors into larger social assumptions.</p>
+            </div>
+            <div class="time">1:07:00 – 1:08:30</div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="slide" id="paralanguage">
+    <article class="sheet">
+      <div class="section-no">06</div>
+      <div class="grid">
+        <div>
+          <div class="pill">Paralanguage</div>
+          <h2>Some of the most important meaning is not in the words</h2>
+          <p class="lead">
+            Tone, pauses, gesture size, facial control, and posture matter a lot here. The scene is quiet, but it says plenty.
+          </p>
+
+          <div class="chips">
+            <div class="chip">Slight bow = respect</div>
+            <div class="chip">Soft voice = politeness</div>
+            <div class="chip">Pause = thought and self-control</div>
+          </div>
+
+          <div class="cards-2">
+            <div class="card">
+              <strong>Korean style</strong>
+              <p>Smaller gestures, calmer tone, and more controlled body language.</p>
+            </div>
+            <div class="card">
+              <strong>Colombian contrast</strong>
+              <p>Usually louder, more expressive, with more hand movement and visible emotion.</p>
+            </div>
+          </div>
+
+          <div class="notes">
+            <strong>What to point out live</strong>
+            <p>
+              Watch the head movement, the pauses, and how little the body moves. That calm style is part of the communication itself.
+            </p>
+          </div>
+        </div>
+
+        <div class="video-panel">
+          <div class="monitor-top">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <div class="monitor-tag">clip6.mp4</div>
+          </div>
+          <div class="screen">
+            <video controls preload="metadata">
+              <source src="clip6.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-copy">
+            <div>
+              <h3>First formal interaction</h3>
+              <p>Use this for tone, silence, gesture control, posture, and respect.</p>
+            </div>
+            <div class="time">28:00 – 29:30</div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="slide" id="critical">
+    <article class="sheet">
+      <div class="section-no">07</div>
+      <div class="grid">
+        <div>
+          <div class="pill">Critical Evaluation</div>
+          <h2>The film feels sharp and accurate, but it is still selective</h2>
+          <p class="lead">
+            <em>Parasite</em> is powerful because it makes social differences look very clear. At the same time, it concentrates the contrast to make its critique stronger.
+          </p>
+
+          <div class="cards-2">
+            <div class="card">
+              <strong>What feels accurate</strong>
+              <p>Hierarchy, presentation, attention to detail, class distance, and the role of appearances.</p>
+            </div>
+            <div class="card">
+              <strong>What to question</strong>
+              <p>The movie highlights extreme contrast. That makes the message stronger, but it is not the whole reality of Korean society.</p>
+            </div>
+          </div>
+
+          <div class="list">
+            <div class="list-item">
+              <b>1</b>
+              <span>Organization and image matter a lot in the event preparation scene.</span>
+            </div>
+            <div class="list-item">
+              <b>2</b>
+              <span>The film also shows how appearance can hide deeper tension and inequality.</span>
+            </div>
+            <div class="list-item">
+              <b>3</b>
+              <span>Compared with Colombia, formality matters too, but everyday interaction is often more flexible.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-panel">
+          <div class="monitor-top">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <div class="monitor-tag">clip7.mp4</div>
+          </div>
+          <div class="screen">
+            <video controls preload="metadata">
+              <source src="clip7.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-copy">
+            <div>
+              <h3>Preparation for the event</h3>
+              <p>Great for order, image, presentation, and the pressure of appearances.</p>
+            </div>
+            <div class="time">1:10:00 – 1:12:00</div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="slide" id="conclusion">
+    <article class="sheet">
+      <div class="section-no">08</div>
+      <div class="grid">
+        <div>
+          <div class="pill">Conclusion</div>
+          <h2>What we take from the film</h2>
+          <p class="lead">
+            <em>Parasite</em> helps us see that culture is both visible and invisible. It appears in houses and food, but also in values, hierarchy, tone, and the way people read social status.
+          </p>
+
+          <div class="cards-2">
+            <div class="card">
+              <strong>Main takeaway</strong>
+              <p>Culture is not only what people say. It is also how they behave, adapt, judge, and present themselves.</p>
+            </div>
+            <div class="card">
+              <strong>Course connection</strong>
+              <p>This film fits the course topics very well: cultural iceberg, visible culture, stereotypes, generalizations, and paralanguage.</p>
+            </div>
+          </div>
+
+          <h3 class="closing-title">Thank <span>you.</span></h3>
+          <p class="lead muted" style="margin-top:14px; max-width:48ch;">
+            Final idea: the movie is not only about poverty and wealth. It is also about how culture and class shape the way people move, speak, judge, and survive.
+          </p>
+          <div class="footer-chip">Ready for local videos in VS Code</div>
+        </div>
+
+        <div class="video-panel">
+          <div class="monitor-top">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <div class="monitor-tag">clip8.mp4</div>
+          </div>
+          <div class="screen">
+            <video controls preload="metadata">
+              <source src="clip8.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-copy">
+            <div>
+              <h3>Final scene</h3>
+              <p>Use this to close with the main findings and finish the presentation cleanly.</p>
+            </div>
+            <div class="time">2:05:00 – 2:07:00</div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+</body>
+</html>
